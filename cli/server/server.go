@@ -90,7 +90,7 @@ func Serve() error {
 		go func() {
 			<-sigCh
 			fmt.Println(render.GetTheme().Warning.Sprint("Received second interrupt, terminating immediately. Model resources stay reserved until reboot."))
-			os.Exit(1)
+			forceExit()
 		}()
 		srv.Shutdown(context.Background())
 	}
